@@ -359,190 +359,179 @@ Revenue, cost and profit tie out exactly across three independent sources: the S
 
 ## 8. Business insights, with visuals
 
-### Insight 1: Revenue has been flat for four years
+## 6. Python Analysis: Business Insights and Visuals
 
-![Monthly trend](images/01_monthly_trend.png)
+The Python analysis checked that the data can be trusted, explored how sales, cost and profit behave, and tested which factors really make performance differ. This section shows what it found, in business terms.
 
-![Annual revenue](images/02_annual_revenue.png)
+---
 
-| Year | Revenue | vs previous year |
+### 6.1 The numbers can be trusted
+
+Revenue, cost and profit were re-calculated independently from the raw price, quantity and cost fields.
+
+| Check | Result |
+|---|---|
+| Missing values | None in any of the 27 columns |
+| Duplicate rows | None |
+| Revenue, cost and profit re-calculated | **Match on every one of the 64,104 lines** |
+| Loss-making sales | **None**; the smallest profit on any line is $125.60 |
+
+**Business meaning.** Every KPI in this report rests on data that is complete, consistent and arithmetically correct.
+
+---
+
+### 6.2 A typical sale is smaller than the average sale
+
+![Distributions of revenue, cost, profit and quantity](images/notebook/py_01_distributions_boxplots.png)
+
+- The **typical** (median) sale is **$14,023**, but the **average** is **$19,281**, because a small number of very large sales pull the average up.
+- Profit behaves the same way: typical **$5,091**, average **$7,203**.
+- Order quantity is different. Every order is for **5 to 12 units**, spread almost evenly, with no unusually large or small orders.
+
+**Business meaning.** Use the median when setting expectations for a normal sale, and treat large deals as a separate group. Because quantities are so uniform, **revenue swings come from price, not from volume per order**, which keeps inventory planning simple.
+
+---
+
+### 6.3 A small group of large sales carries a big share of profit
+
+| Group | Lines | Share of all lines | Share of the total |
+|---|---|---|---|
+| Very large revenue lines (above $56,511) | 2,208 | 3.4 % | **11.6 % of revenue** |
+| Very high-cost lines | 2,694 | 4.2 % | 14.6 % of cost |
+| Very high-profit lines | 3,180 | 5.0 % | **18.6 % of profit** |
+
+These large sales are genuine business orders, not errors, so they were **kept and flagged** instead of removed.
+
+**Business meaning.** About 5 % of sales produce almost one-fifth of profit. Protecting those accounts matters far more than their number suggests.
+
+---
+
+### 6.4 An "order number" is really a standing order
+
+The biggest sales appear again and again in the data. For example, order `SO - 0008500` (Product 8, 12 units, $78,712) recurs on many dates. The reason: every order number appears **six times**, with the same customer, product, quantity and price each time. Only the delivery city and date change.
+
+**Business meaning.** Customers place repeat orders on fixed terms, so revenue is **recurring and predictable**. The flip side is that price and margin are locked in when the order is set up, which is why order set-up is where margin is won or lost (see 6.9).
+
+---
+
+### 6.5 Channels perform alike per sale
+
+![Profit and margin by channel](images/notebook/py_04_channel_profit_margin.png)
+
+| Channel | Share of revenue | Profit margin | Average profit per order |
+|---|---|---|---|
+| Wholesale | 54.1 % | 37.02 % | $42.9 K |
+| Distributor | 31.3 % | 37.65 % | $43.8 K |
+| Export | 14.6 % | **38.01 %** | $43.2 K |
+
+- Margins differ by **less than one percentage point**.
+- When profit is totalled per order, the three channels are **statistically indistinguishable**.
+
+**Business meaning.** No channel is clearly "better". Wholesale simply sells the most. Shifting volume between channels will not change profit much.
+
+---
+
+### 6.6 Regions earn the same profit per sale
+
+![Profit by region](images/notebook/py_02_region_profit_boxplot.png)
+
+![Coastal versus inland revenue per sale](images/notebook/py_05_region_group_revenue.png)
+
+| Region | Profit per sale | Share of total profit |
 |---|---|---|
-| 2014 | $297.5 M | n/a |
-| 2015 | $298.4 M | +0.3 % |
-| 2016 | $298.1 M | –0.1 % |
-| 2017 | $293.8 M | **–1.4 %** |
-| 2018 (Jan–Feb only) | $48.1 M | not comparable |
+| Northeast | $7,257 (highest) | 16.7 % (lowest) |
+| Midwest | $7,240 | 26.0 % |
+| South | $7,222 | 27.1 % |
+| West | $7,127 | 30.2 % (highest) |
 
-**What it shows.** Monthly revenue stays inside a $21 M to $26 M band for 50 months. Profit tracks revenue at about $9 M a month. There is no growth trend.
+- The differences in profit per sale are **not significant**.
+- **Coastal** (West + Northeast) and **Inland** (South + Midwest) earn almost the same revenue per sale: **$19,233 vs $19,323**.
+- The Northeast's low share of profit is **not a performance problem**. It earns the *most* per sale. It is served in **165 cities against 302 in the West**.
 
-**Like-for-like check.** Jan–Feb 2018 ($48.1 M) is **+6.3 %** above Jan–Feb 2017 ($45.3 M), but 2017 was the weakest comparison year. Against Jan–Feb 2014 ($48.9 M) it is still **1.6 % lower**. The early-2018 rebound only gets the business back to its 2014 level.
-
-**Business meaning.** The business is mature or saturated in its current accounts and territories. Any growth plan has to come from *new* demand (new customers, new cities), not from lifting the existing base.
-
----
-
-### Insight 2: Seasonality is mild; the February "dip" is a calendar effect
-
-![Seasonality](images/10_seasonality_index.png)
-
-Using the four full years (2014–2017), February is the only month clearly below average (index 92). Quarters are close to equal: Q1 24.5 %, Q2 24.8 %, Q3 25.1 %, Q4 25.6 %.
-
-February has 28 days against an average month of about 30.4 (28 ÷ 30.4 = 0.92), so the dip is explained by **fewer trading days**, not weaker demand. The largest month-over-month swing in the data is **+22.98 % in March 2017**, a bounce after the –11.56 % February. Orders arrive on every day of the week, including weekends (each weekday carries 14 % to 15 % of lines), so this is not a business-day pattern.
-
-**Business meaning.** Inventory and staffing do not need a seasonal build-up. Evaluate monthly targets **per day**, otherwise February always looks like a miss.
+**Business meaning.** Regions differ in how many sales they make, not in how good each sale is. Growth in the Northeast depends on **coverage**, not on fixing the region.
 
 ---
 
-### Insight 3: Revenue is concentrated in a few products, and the big ones are not the most profitable
+### 6.7 Products: a few sell very often, none are far apart in value
 
-![Product Pareto](images/03_product_revenue_pareto.png)
+![Revenue per sale by product](images/notebook/py_03_product_revenue_boxplot.png)
 
-| Concentration | Share of revenue |
-|---|---|
-| Top 2 products (26 and 25) | 18.3 % |
-| Top 5 | 36.5 % |
-| Top 10 | 59.9 % |
-| **Top 17 of 30** | **80 %** |
-| Bottom 10 | 13.7 % |
+![Share of revenue by product](images/03_product_revenue_pareto.png)
 
-![Revenue vs margin by product](images/04_product_revenue_vs_margin.png)
+![Product revenue versus margin](images/notebook/py_08_product_scatter.png)
 
-Margins range only from **34.4 % (Product 12)** to **40.0 % (Product 9)**. The "star" products 26 and 25 sit close to the average (37.9 % and 38.0 %), so they are good because of **volume**, not margin.
+- **17 of 30 products** generate **80 %** of revenue. Products 26 and 25 alone generate **18.3 %**.
+- The average revenue per sale is similar across all products (**$15.9 K to $22.2 K**).
+- The top products win because they are **ordered far more often**: about 5,900 to 6,000 sales each against a typical product's 1,866.
+- Margins sit between **34.4 % and 40.0 %**. Lowest: Product 12 (34.4 %), Product 14 (35.7 %), Product 2 (35.8 %). Highest: Product 9 (40.0 %).
+- The large products with below-average margin are **Products 14, 2, 13, 15 and 3**. Bringing them to the company average margin would add about **$0.8 M profit a year**.
 
-**High revenue but below-average margin (the leakage list)**
-
-| Product | Revenue | Margin | Gap to overall 37.36 % | Profit forgone |
-|---|---|---|---|---|
-| **Product 14** | $75.4 M | **35.72 %** | –1.6 pp | ≈ $1.24 M |
-| Product 2 | $57.4 M | 35.83 % | –1.5 pp | ≈ $0.88 M |
-| Product 13 | $78.3 M | 36.68 % | –0.7 pp | ≈ $0.54 M |
-| Product 15 | $67.3 M | 36.77 % | –0.6 pp | ≈ $0.40 M |
-| Product 3 | $51.8 M | 36.75 % | –0.6 pp | ≈ $0.32 M |
-| **Total** | | | | **≈ $3.4 M over 50 months (≈ $0.8 M a year)** |
-
-**Business meaning.** Bringing these five products up to the company average margin is worth roughly $0.8 M a year with no extra volume. It is a *price and cost review* task, not a growth task. Product 9, 30 and 28 (38.9 % to 40.0 %) show what a better-margin product looks like, but they are small (1.2 % to 1.7 % of revenue each).
+**Business meaning.** Product success is about **how often customers reorder**, so availability and service on Products 26 and 25 matter most. The margin gap is small but easy to act on, and it sits in the biggest products.
 
 ---
 
-### Insight 4: Channels are almost equal on quality; Wholesale wins on size
+### 6.8 Revenue has been flat, and the seasonal pattern is mild
 
-![Channel performance](images/05_channel_performance.png)
+![Monthly revenue](images/notebook/py_06_monthly_trend_0.png)
 
-| Channel | Revenue | Share | Profit | Margin | Mean revenue per line |
-|---|---|---|---|---|---|
-| Wholesale | $668.2 M | 54.1 % | $247.3 M | 37.02 % | $19.3 K |
-| Distributor | $387.1 M | 31.3 % | $145.8 M | 37.65 % | $19.4 K |
-| Export | $180.6 M | 14.6 % | $68.7 M | **38.01 %** | $18.9 K |
+![Monthly profit](images/notebook/py_06_monthly_trend_1.png)
 
-The tests agree that the channel differences are *real but tiny* (Section 9): the margin spread is **0.99 percentage points**. Export earns the best margin on the smallest base. If Wholesale earned Export's margin, profit would rise by about **$6.6 M** (about $1.6 M a year), a ceiling, not a forecast.
+![Average revenue by month](images/notebook/py_07_seasonality.png)
 
-**Business meaning.** Do not restructure the channel mix expecting a big profit jump. Use Wholesale as the volume engine and test whether Wholesale discounts can be tightened toward the Distributor margin level.
+![Seasonality corrected for days in the month](images/10_seasonality_index.png)
 
----
+- Monthly revenue stays between **$21 M and $26 M** and profit between **$8 M and $10 M**, with **no growth trend** over four years.
+- The deepest low is **February 2017** ($21.2 M). The chart draws each month at its last day, so it looks like a March dip. March 2017 was actually a strong rebound (**+23 %**).
+- February looks weak in the monthly totals, but it has only 28 days. **Per day, February is on par with every other month.**
+- May and August look like "strong" months, but per day they are only about 1 % above average.
 
-### Insight 5: West and California lead, but every region earns the same margin
-
-![Region and channel](images/06_region_channel.png)
-
-| Region | Revenue | Share | Margin | Cities served | Revenue per city |
-|---|---|---|---|---|---|
-| West | $372.1 M | 30.1 % | 37.42 % | 302 | $1.23 M |
-| South | $335.1 M | 27.1 % | 37.35 % | 268 | $1.25 M |
-| Midwest | $320.3 M | 25.9 % | 37.49 % | 258 | $1.24 M |
-| Northeast | $208.4 M | 16.9 % | 37.07 % | 165 | $1.26 M |
-
-**Key finding.** Revenue per city is almost the same in every region ($1.23 M to $1.26 M). The Northeast is not a weaker market; it is simply **served in fewer cities** (165 vs 302 in the West). Regional revenue is effectively *number of cities covered × about $1.24 M*. This matches the statistical test: profit does **not** differ significantly across regions (p = 0.104).
-
-**Business meaning.** "Which region performs best?" is the wrong question. The useful one is "where are we not yet selling?". Coverage, not regional strength, drives revenue.
+**Business meaning.** There is no seasonal peak to plan around, and no growth to rely on. Set monthly targets **per trading day** so February is not mistaken for a miss.
 
 ---
 
-### Insight 6: A small group of states carries the business; the long tail is thin
+### 6.9 What really drives revenue and margin
 
-![Top states](images/07_top_states.png)
+![Correlation matrix](images/09_correlation_heatmap.png)
 
-- **California alone is 18.5 %** ($228.8 M, 186 cities). The top 5 states (CA, IL, FL, TX, NY) are **46.1 %** and the top 10 are **63.9 %** of revenue.
-- Smallest states: **Delaware ($1.2 M)**, Maine ($1.6 M), District of Columbia ($1.7 M), South Dakota ($1.7 M), Wyoming ($1.8 M). Each is served in only 1 or 2 cities.
-- Lowest margins: Rhode Island 35.04 %, Maine 35.66 %, New Mexico 35.70 %, Mississippi 35.71 %. Highest: Nebraska 39.36 %, Wyoming 38.91 %, Montana 38.78 %. These are all small states, so the swings are partly noise.
-- **California is a concentration risk**: one state is nearly one-fifth of sales.
+| Relationship | Strength | Reading |
+|---|---|---|
+| Unit price vs revenue | **Very strong (0.91)** | Revenue follows the price of the order |
+| Revenue vs profit | Strong (0.87) | Bigger sales earn more profit in dollars |
+| Quantity vs revenue | Weak (0.34) | Quantity barely varies, so it matters little |
+| **Revenue vs profit margin** | **None (0.00)** | Bigger sales are not more profitable per dollar |
+| City population vs revenue | Negligible (0.06) | Big cities do not buy more |
 
-At city level the footprint is wide and shallow: the **top 20 cities are only 3.4 %** of revenue and the **bottom half of cities is 40 %**. The best city, Arlington Heights (IL), contributes roughly 0.2 %.
+**What explains margin?** Almost nothing in the data:
 
-**Business meaning.** The network is diversified at city level (good for resilience) but concentrated at state level. Growth in the next-largest states (IL, FL, TX, NY) is likelier to move the total than growth in the small states, and it would also dilute the California concentration.
+- Product, channel, region and warehouse each explain **less than 1 %** of the differences in margin.
+- Margin is set **order by order**, from **15 % to 60 %**. The 37 % average hides a very wide spread.
+- **One sale in three (33 %) earns under 30 % margin.** Raising those sales to 30 % would be worth up to about **$7.7 M profit a year** (an upper limit that assumes customers accept the change).
 
----
-
-### Insight 7: City population and income do not predict sales
-
-![Population vs revenue](images/08_population_vs_revenue.png)
-
-- Population vs city revenue: **Spearman ρ = 0.03**, Pearson r = 0.06. Statistically borderline (p = 0.0498), practically zero.
-- **New York City has 8.55 M people and only $1.59 M of revenue**, the lowest revenue per head in the data ($0.19). Small cities such as Brookhaven (GA) reach $43.81 per head.
-- Splitting cities into median-income quartiles gives nearly equal revenue ($308 M to $310 M per quartile) and line value ($19.2 K to $19.4 K).
-
-**Business meaning.** Sales are **account-driven**, not market-size-driven. The company sells to a fixed set of customers who happen to be delivered to many cities. Targeting large or wealthy cities would not by itself raise sales, and "per-capita" league tables are misleading here because the denominator has no relationship to the numerator.
+**Business meaning.** Changing the mix of products, channels or regions will not lift margin. The real lever is **pricing discipline on individual orders**: set a margin floor, review low-margin orders, and watch high-cost items.
 
 ---
 
-### Insight 8: Margin is structurally ~37 %, so profit is a volume story
+### 6.10 Checking the notebook's own recommendations
 
-![Correlation heat-map](images/09_correlation_heatmap.png)
-
-- **Revenue vs profit margin: r = 0.0002** (p = 0.97). Bigger lines are *not* more profitable per dollar.
-- Margin by unit-price quartile: 37.0 %, 37.7 %, 37.6 %, 37.2 %, essentially flat.
-- **Unit price vs revenue: r = 0.91.** Quantity vs revenue is only r = 0.34. Revenue is set mostly by the **price tier of the product** because every line carries a similar 5 to 12 units.
-- Revenue vs profit: r = 0.87.
-- High-value lines (above about $56.5 K; 2,208 lines, 3.4 %) bring **11.6 % of revenue and 11.8 % of profit**, so they do not earn extra margin either.
-
-**Business meaning.** Pricing looks **cost-plus**: roughly the same markup on everything. That is predictable, but it means there is no "premium" segment to chase. One extra margin point on all sales is worth about **$12.4 M** over the period, so pricing discipline and cost-of-goods negotiation matter as much as selling more.
-
----
-
-### Insight 9: 2017 budget comparison, and why it should not be presented as a win yet
-
-| Measure | Value |
-|---|---|
-| Total 2017 budget (30 products) | $62.7 M |
-| Total 2017 actual revenue | $293.8 M |
-| Apparent achievement | **469 %** |
-| Range across products | 339 % (Product 23) to 632 % (Product 29) |
-
-Every one of the 30 products "beat" its budget by 3.4× to 6.3×. Budget allocation follows the same ranking as sales (Products 26, 25, 14 and 5 have the largest budgets), so the *shape* is sensible, but the *scale* is about one-fifth of actual sales.
-
-**Interpretation.** A uniform 3× to 6× overshoot is much more likely a **definition mismatch** than a genuine outperformance. Possible causes: the budget covers a subset of channels or customers, it is a profit or cost budget, it is in different units, or a digit grouping was mis-read. The cleaning step does parse the Indian-style `30,16,489.21` correctly as 3,016,489.21, so the parsing is not the cause.
-
-**Action.** Confirm with Finance what the budget measures before using this comparison. Until then, treat "budget achievement" as *unvalidated*. This is the most important open item in the project.
+| Recommendation | Verdict | What the data adds |
+|---|---|---|
+| Protect Products 26 and 25 | ✅ Supported | 18.3 % of revenue, driven by frequent reordering |
+| Improve low-margin Products 12 and 14 | ✅ Supported, widen it | Add Products 2, 13, 15 and 3; they are larger (about $0.8 M a year) |
+| Strengthen the Northeast | ⚠️ Refine | It earns the most per sale; the gap is **coverage** (165 vs 302 cities) |
+| Protect the West | ✅ Supported | 30.1 % of revenue; California alone is 18.5 % |
+| Plan around May and August | ⚠️ Weak | Only about +1 % per day; the February dip is a calendar effect |
+| Track profit, not only revenue | ✅ Strongly supported | Margin swings from 15 % to 60 % between orders |
 
 ---
 
-### Insight 10: Customers are a strength; operations are concentrated in one warehouse
+### 6.11 Key takeaways
 
-- **Customers:** 175 customers. The largest (customer 100, $12.6 M) is only **1.0 %** of revenue. The top 5 customers are 4.7 % and the **top 10 % (18 customers) are 15.0 %**. There is **no key-account dependency**.
-- **Warehouses:** `AXW291` ships **47.4 %** of revenue, `GUT930` 23.3 %, `NXH382` 19.1 % and `FLR025` 10.3 %. Margins are similar (37.1 % to 38.0 %; `NXH382` is highest at 37.97 %).
-- **Best single combination:** West + Product 26 + Wholesale earns **$7.90 M** profit; the next two (Midwest, South, same product and channel) earn $6.85 M and $6.67 M. Product 26 through Wholesale dominates the top of the list.
-
-**Business meaning.** Customer risk is low; **warehouse and single-state risk are the real concentrations**. A disruption at `AXW291` would affect almost half of sales.
-
----
-
-## 9. Statistical testing
-
-From `outputs/6_statistical_results.csv` (α = 0.05):
-
-| Analysis | Test | Statistic | p-value | Significant | Plain-English meaning |
-|---|---|---|---|---|---|
-| Revenue across channels | Kruskal–Wallis | 14.40 | 0.0007 | ✅ | Channels differ, but the mean line values are $18.9 K to $19.4 K, a small effect |
-| Profit across regions | Kruskal–Wallis | 6.17 | 0.104 | ❌ | Regions earn statistically the same profit per line |
-| Revenue across products | Kruskal–Wallis | 339.57 | 1.1e-54 | ✅ | Products differ strongly; this is the main driver of revenue |
-| Profit margin % across channels | Kruskal–Wallis | 36.25 | 1.3e-08 | ✅ | Real but small: 37.0 % to 38.0 % |
-| Order quantity vs revenue | Pearson (Spearman 0.32) | r = 0.335 | ≈ 0 | ✅ | Moderate link |
-| Unit price vs revenue | Pearson (Spearman 0.93) | r = 0.909 | ≈ 0 | ✅ | **Strongest driver of revenue** |
-| Unit cost vs profit | Pearson (Spearman 0.71) | r = 0.584 | ≈ 0 | ✅ | Costlier items yield more profit in dollars |
-| Revenue vs profit | Pearson (Spearman 0.91) | r = 0.872 | ≈ 0 | ✅ | Profit follows revenue |
-| Revenue vs margin % | Pearson (Spearman 0.00) | r = 0.0002 | 0.966 | ❌ | **Margin is independent of deal size** |
-| City population vs regional revenue | Pearson (Spearman 0.03) | r = 0.062 | 0.0498 | ✅ (borderline) | Significant only because n is large; the effect is negligible |
-
-> **Lesson for readers:** with 64,104 rows almost any difference is "statistically significant". The right question is *how large* the effect is, which is why this README reports effect sizes (percentage-point margins, dollar gaps) beside every p-value.
+1. **The data is clean and consistent**, so the findings are reliable.
+2. **Revenue is flat.** Growth has to come from **new cities and new customers**, not from existing ones.
+3. **Segments perform alike per sale.** Channels, regions and products earn nearly the same, so differences in totals come from **how many sales** each has.
+4. **Margin is made at order set-up.** One sale in three earns under 30 %, and no segment explains it. A margin floor is the single biggest profit lever.
+5. **About 5 % of sales produce nearly 19 % of profit.** Protect those accounts.
+6. **Plan by trading day**, not by month, and expect no strong seasonal peak.
 
 ---
 
