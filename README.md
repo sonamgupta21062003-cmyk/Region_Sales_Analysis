@@ -13,23 +13,19 @@
 > **One-line summary:** A US business sold **$1.24 B** of goods at a steady **37.4 % margin** across 47 states, 3 channels and 30 products, but revenue has been **flat for four years**. Margin is almost identical everywhere, so profit is driven by *volume and coverage*, not by pricing, channel or city size.
 
 ---
-
 ## Table of contents
 
-[![1. Business background and problem](https://img.shields.io/badge/1-Business%20background%20and%20problem-257de0?style=for-the-badge)](#1-business-background-and-problem)<br>
-[![2. Project structure](https://img.shields.io/badge/2-Project%20structure-257de0?style=for-the-badge)](#2-project-structure)<br>
-[![3. Tools and workflow](https://img.shields.io/badge/3-Tools%20and%20workflow-257de0?style=for-the-badge)](#3-tools-and-workflow)<br>
-[![4. Data description](https://img.shields.io/badge/4-Data%20description-257de0?style=for-the-badge)](#4-data-description)<br>
-[![5. SQL workflow](https://img.shields.io/badge/5-SQL%20workflow-6a4ce2?style=for-the-badge)](#5-sql-workflow)<br>
-[![6. Python workflow](https://img.shields.io/badge/6-Python%20workflow-6a4ce2?style=for-the-badge)](#6-python-workflow)<br>
-[![7. Headline KPIs](https://img.shields.io/badge/7-Headline%20KPIs-00a383?style=for-the-badge)](#7-headline-kpis)<br>
-[![8. Business insights, with visuals](https://img.shields.io/badge/8-Business%20insights%2C%20with%20visuals-00a383?style=for-the-badge)](#8-business-insights-with-visuals)<br>
-[![9. Statistical testing](https://img.shields.io/badge/9-Statistical%20testing-00a383?style=for-the-badge)](#9-statistical-testing)<br>
-[![10. Power BI dashboard](https://img.shields.io/badge/10-Power%20BI%20dashboard-f47230?style=for-the-badge)](#10-power-bi-dashboard)<br>
-[![11. Recommendations](https://img.shields.io/badge/11-Recommendations-f47230?style=for-the-badge)](#11-recommendations)<br>
-[![12. Data quality notes and limitations](https://img.shields.io/badge/12-Data%20quality%20notes%20and%20limitations-f47230?style=for-the-badge)](#12-data-quality-notes-and-known-limitations)<br>
-[![13. Future scope](https://img.shields.io/badge/13-Future%20scope-6c757d?style=for-the-badge)](#13-future-scope)<br>
-[![14. How to reproduce](https://img.shields.io/badge/14-How%20to%20reproduce-6c757d?style=for-the-badge)](#14-how-to-reproduce)<br>
+[![1](https://img.shields.io/badge/1-Background-257de0?style=flat-square)](#1-business-background-and-problem) [![2](https://img.shields.io/badge/2-Structure-257de0?style=flat-square)](#2-project-structure) [![3](https://img.shields.io/badge/3-Tools-257de0?style=flat-square)](#3-tools-and-workflow) [![4](https://img.shields.io/badge/4-Data-257de0?style=flat-square)](#4-data-description)
+
+[![5](https://img.shields.io/badge/5-SQL-6a4ce2?style=flat-square)](#5-sql-workflow) [![6](https://img.shields.io/badge/6-Python-6a4ce2?style=flat-square)](#6-python-workflow)
+
+[![7](https://img.shields.io/badge/7-KPIs-00a383?style=flat-square)](#7-headline-kpis) [![8](https://img.shields.io/badge/8-Insights-00a383?style=flat-square)](#8-business-insights-with-visuals) [![9](https://img.shields.io/badge/9-Statistics-00a383?style=flat-square)](#9-statistical-testing)
+
+[![10](https://img.shields.io/badge/10-Power%20BI-f47230?style=flat-square)](#10-power-bi-dashboard) [![11](https://img.shields.io/badge/11-Recommendations-f47230?style=flat-square)](#11-recommendations) [![12](https://img.shields.io/badge/12-Limitations-f47230?style=flat-square)](#12-data-quality-notes-and-known-limitations)
+
+[![13](https://img.shields.io/badge/13-Future%20scope-6c757d?style=flat-square)](#13-future-scope) [![14](https://img.shields.io/badge/14-Reproduce-6c757d?style=flat-square)](#14-how-to-reproduce)
+
+---
 
 
 ---
