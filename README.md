@@ -1,4 +1,5 @@
-![Uploading image.png…]()
+<img width="1643" height="718" alt="image" src="https://github.com/user-attachments/assets/0b93e5af-ed11-4332-b9fa-b6dab780606d" />
+
 
 
 **An end-to-end business intelligence project: MySQL → Python → Power BI**
@@ -15,20 +16,23 @@
 
 ## Table of contents
 
-1. [Business background and problem](#1-business-background-and-problem)
-2. [Project structure](#2-project-structure)
-3. [Tools and workflow](#3-tools-and-workflow)
-4. [Data description](#4-data-description)
-5. [SQL workflow](#5-sql-workflow)
-6. [Python workflow](#6-python-workflow)
-7. [Headline KPIs](#7-headline-kpis)
-8. [Business insights, with visuals](#8-business-insights-with-visuals)
-9. [Statistical testing](#9-statistical-testing)
-10. [Power BI dashboard](#10-power-bi-dashboard)
-11. [Recommendations](#11-recommendations)
-12. [Data-quality notes and known limitations](#12-data-quality-notes-and-known-limitations)
-13. [Future scope](#13-future-scope)
-14. [How to reproduce](#14-how-to-reproduce)
+Table of contents
+<!-- Colour key: blue = setup, purple = analysis, green = results, orange = delivery, grey = wrap-up -->
+
+1. Business background and problem
+2. Project structure
+3. Tools and workflow
+4. Data description
+5. SQL workflow
+6. Python workflow
+7. Headline KPIs
+8. Business insights, with visuals
+9. Statistical testing
+10. Power BI dashboard
+11. Recommendations
+12. Data quality notes and limitations
+13. Future scope
+14. How to reproduce
 
 ---
 
