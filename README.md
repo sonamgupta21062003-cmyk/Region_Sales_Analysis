@@ -362,13 +362,12 @@ Revenue, cost and profit tie out exactly across three independent sources: the S
 
 ## 8. Business insights, with visuals
 
-## 6. Python Analysis: Business Insights and Visuals
 
 The Python analysis checked that the data can be trusted, explored how sales, cost and profit behave, and tested which factors really make performance differ. This section shows what it found, in business terms.
 
 ---
 
-### 6.1 The numbers can be trusted
+### 8.1 The numbers can be trusted
 
 Revenue, cost and profit were re-calculated independently from the raw price, quantity and cost fields.
 
@@ -383,7 +382,7 @@ Revenue, cost and profit were re-calculated independently from the raw price, qu
 
 ---
 
-### 6.2 A typical sale is smaller than the average sale
+### 8.2 A typical sale is smaller than the average sale
 
 <img width="918" height="922" alt="image" src="https://github.com/user-attachments/assets/0428de6d-6768-4d1f-bc6f-4b266184a6b5" />
 
@@ -396,7 +395,7 @@ Revenue, cost and profit were re-calculated independently from the raw price, qu
 
 ---
 
-### 6.3 A small group of large sales carries a big share of profit
+### 8.3 A small group of large sales carries a big share of profit
 
 | Group | Lines | Share of all lines | Share of the total |
 |---|---|---|---|
@@ -410,7 +409,7 @@ These large sales are genuine business orders, not errors, so they were **kept a
 
 ---
 
-### 6.4 An "order number" is really a standing order
+### 8.4 An "order number" is really a standing order
 
 The biggest sales appear again and again in the data. For example, order `SO - 0008500` (Product 8, 12 units, $78,712) recurs on many dates. The reason: every order number appears **six times**, with the same customer, product, quantity and price each time. Only the delivery city and date change.
 
@@ -418,7 +417,7 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ---
 
-### 6.5 Channels perform alike per sale
+### 8.5 Channels perform alike per sale
 
 
 
@@ -436,7 +435,7 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ---
 
-### 6.6 Regions earn the same profit per sale
+### 8.6 Regions earn the same profit per sale
 
 <img width="805" height="565" alt="image" src="https://github.com/user-attachments/assets/d1429988-6402-4ebb-a55b-9f0dd57f30e2" />
 
@@ -459,7 +458,7 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ---
 
-### 6.7 Products: a few sell very often, none are far apart in value
+### 8.7 Products: a few sell very often, none are far apart in value
 
 <img width="1265" height="648" alt="image" src="https://github.com/user-attachments/assets/da935826-9220-48a8-a662-bdfe1c2ac930" />
 
@@ -478,7 +477,7 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ---
 
-### 6.8 Revenue has been flat, and the seasonal pattern is mild
+### 8.8 Revenue has been flat, and the seasonal pattern is mild
 
 <img width="847" height="322" alt="image" src="https://github.com/user-attachments/assets/411a50b9-10d5-4a40-9641-1abc6d3a08eb" />
 
@@ -492,7 +491,7 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ---
 
-### 6.9 What really drives revenue and margin
+### 8.9 What really drives revenue and margin
 
 <img width="1266" height="825" alt="image" src="https://github.com/user-attachments/assets/4ccf161e-7f6a-4216-9036-c6796e73c834" />
 
@@ -515,7 +514,7 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ---
 
-### 6.10 Checking the notebook's own recommendations
+### 8.10 Checking the notebook's own recommendations
 
 | Recommendation | Verdict | What the data adds |
 |---|---|---|
@@ -528,7 +527,7 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ---
 
-### 6.11 Key takeaways
+### 8.11 Key takeaways
 
 1. **The data is clean and consistent**, so the findings are reliable.
 2. **Revenue is flat.** Growth has to come from **new cities and new customers**, not from existing ones.
