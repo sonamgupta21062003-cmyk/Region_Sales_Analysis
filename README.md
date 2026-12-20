@@ -15,15 +15,21 @@
 ---
 ## Table of contents
 
-[![1](https://img.shields.io/badge/1-Background-257de0?style=flat-square)](#1-business-background-and-problem) [![2](https://img.shields.io/badge/2-Structure-257de0?style=flat-square)](#2-project-structure) [![3](https://img.shields.io/badge/3-Tools-257de0?style=flat-square)](#3-tools-and-workflow) [![4](https://img.shields.io/badge/4-Data-257de0?style=flat-square)](#4-data-description)
+1. [Business background and problem](#1-business-background-and-problem)
+2. [Project structure](#2-project-structure)
+3. [Tools and workflow](#3-tools-and-workflow)
+4. [Data description](#4-data-description)
+5. [SQL workflow](#5-sql-workflow)
+6. [Python analysis: business insights and visuals](#6-python-analysis-business-insights-and-visuals)
+7. [Headline KPIs](#7-headline-kpis)
+8. [Business insights, with visuals](#8-business-insights-with-visuals)
+9. [Statistical testing](#9-statistical-testing)
+10. [Power BI dashboard](#10-power-bi-dashboard)
+11. [Recommendations](#11-recommendations)
+12. [Data quality notes and limitations](#12-data-quality-notes-and-known-limitations)
+13. [Future scope](#13-future-scope)
+14. [How to reproduce](#14-how-to-reproduce)
 
-[![5](https://img.shields.io/badge/5-SQL-6a4ce2?style=flat-square)](#5-sql-workflow) [![6](https://img.shields.io/badge/6-Python-6a4ce2?style=flat-square)](#6-python-workflow)
-
-[![7](https://img.shields.io/badge/7-KPIs-00a383?style=flat-square)](#7-headline-kpis) [![8](https://img.shields.io/badge/8-Insights-00a383?style=flat-square)](#8-business-insights-with-visuals) [![9](https://img.shields.io/badge/9-Statistics-00a383?style=flat-square)](#9-statistical-testing)
-
-[![10](https://img.shields.io/badge/10-Power%20BI-f47230?style=flat-square)](#10-power-bi-dashboard) [![11](https://img.shields.io/badge/11-Recommendations-f47230?style=flat-square)](#11-recommendations) [![12](https://img.shields.io/badge/12-Limitations-f47230?style=flat-square)](#12-data-quality-notes-and-known-limitations)
-
-[![13](https://img.shields.io/badge/13-Future%20scope-6c757d?style=flat-square)](#13-future-scope) [![14](https://img.shields.io/badge/14-Reproduce-6c757d?style=flat-square)](#14-how-to-reproduce)
 
 ---
 
