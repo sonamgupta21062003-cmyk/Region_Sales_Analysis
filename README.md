@@ -15,20 +15,9 @@
 ---
 ## Table of contents
 
-1. [Business background and problem](#1-business-background-and-problem)
-2. [Project structure](#2-project-structure)
-3. [Tools and workflow](#3-tools-and-workflow)
-4. [Data description](#4-data-description)
-5. [SQL workflow](#5-sql-workflow)
-6. [Python analysis: business insights and visuals](#6-python-analysis-business-insights-and-visuals)
-7. [Headline KPIs](#7-headline-kpis)
-8. [Business insights, with visuals](#8-business-insights-with-visuals)
-9. [Statistical testing](#9-statistical-testing)
-10. [Power BI dashboard](#10-power-bi-dashboard)
-11. [Recommendations](#11-recommendations)
-12. [Data quality notes and limitations](#12-data-quality-notes-and-known-limitations)
-13. [Future scope](#13-future-scope)
-14. [How to reproduce](#14-how-to-reproduce)
+[![1. Business background and problem](https://img.shields.io/badge/1-Business%20background%20and%20problem-257de0?style=for-the-badge)](#1-business-background-and-problem)<br>[![2. Project structure](https://img.shields.io/badge/2-Project%20structure-257de0?style=for-the-badge)](#2-project-structure)<br>[![3. Tools and workflow](https://img.shields.io/badge/3-Tools%20and%20workflow-257de0?style=for-the-badge)](#3-tools-and-workflow)<br>[![4. Data description](https://img.shields.io/badge/4-Data%20description-257de0?style=for-the-badge)](#4-data-description)<br>[![5. SQL workflow](https://img.shields.io/badge/5-SQL%20workflow-6a4ce2?style=for-the-badge)](#5-sql-workflow)<br>[![6. Python workflow](https://img.shields.io/badge/6-Python%20workflow-6a4ce2?style=for-the-badge)](#6-python-workflow)<br>[![7. Headline KPIs](https://img.shields.io/badge/7-Headline%20KPIs-00a383?style=for-the-badge)](#7-headline-kpis)<br>[![8. Business insights, with visuals](https://img.shields.io/badge/8-Business%20insights%2C%20with%20visuals-00a383?style=for-the-badge)](#8-business-insights-with-visuals)<br>[![9. Statistical testing](https://img.shields.io/badge/9-Statistical%20testing-00a383?style=for-the-badge)](#9-statistical-testing)<br>[![10. Power BI dashboard](https://img.shields.io/badge/10-Power%20BI%20dashboard-f47230?style=for-the-badge)](#10-power-bi-dashboard)<br>[![11. Recommendations](https://img.shields.io/badge/11-Recommendations-f47230?style=for-the-badge)](#11-recommendations)<br>[![12. Data quality notes and limitations](https://img.shields.io/badge/12-Data%20quality%20notes%20and%20limitations-f47230?style=for-the-badge)](#12-data-quality-notes-and-known-limitations)<br>[![13. Future scope](https://img.shields.io/badge/13-Future%20scope-6c757d?style=for-the-badge)](#13-future-scope)<br>[![14. How to reproduce](https://img.shields.io/badge/14-How%20to%20reproduce-6c757d?style=for-the-badge)](#14-how-to-reproduce)<br>
+
+---
 
 
 ---
