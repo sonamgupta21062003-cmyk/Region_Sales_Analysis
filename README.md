@@ -1,4 +1,5 @@
-# USA Regional Sales & Financial Performance Intelligence
+![Uploading image.png…]()
+
 
 **An end-to-end business intelligence project: MySQL → Python → Power BI**
 
@@ -382,7 +383,8 @@ Revenue, cost and profit were re-calculated independently from the raw price, qu
 
 ### 6.2 A typical sale is smaller than the average sale
 
-![Distributions of revenue, cost, profit and quantity](images/notebook/py_01_distributions_boxplots.png)
+<img width="918" height="922" alt="image" src="https://github.com/user-attachments/assets/0428de6d-6768-4d1f-bc6f-4b266184a6b5" />
+
 
 - The **typical** (median) sale is **$14,023**, but the **average** is **$19,281**, because a small number of very large sales pull the average up.
 - Profit behaves the same way: typical **$5,091**, average **$7,203**.
@@ -416,7 +418,8 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ### 6.5 Channels perform alike per sale
 
-![Profit and margin by channel](images/notebook/py_04_channel_profit_margin.png)
+
+
 
 | Channel | Share of revenue | Profit margin | Average profit per order |
 |---|---|---|---|
@@ -433,9 +436,11 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ### 6.6 Regions earn the same profit per sale
 
-![Profit by region](images/notebook/py_02_region_profit_boxplot.png)
+<img width="805" height="565" alt="image" src="https://github.com/user-attachments/assets/d1429988-6402-4ebb-a55b-9f0dd57f30e2" />
 
-![Coastal versus inland revenue per sale](images/notebook/py_05_region_group_revenue.png)
+
+<img width="1452" height="591" alt="image" src="https://github.com/user-attachments/assets/62608086-0acc-44b4-aa1a-8f49c001d58e" />
+
 
 | Region | Profit per sale | Share of total profit |
 |---|---|---|
@@ -454,11 +459,12 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ### 6.7 Products: a few sell very often, none are far apart in value
 
-![Revenue per sale by product](images/notebook/py_03_product_revenue_boxplot.png)
+<img width="1265" height="648" alt="image" src="https://github.com/user-attachments/assets/da935826-9220-48a8-a662-bdfe1c2ac930" />
 
-![Share of revenue by product](images/03_product_revenue_pareto.png)
 
-![Product revenue versus margin](images/notebook/py_08_product_scatter.png)
+<img width="1246" height="687" alt="image" src="https://github.com/user-attachments/assets/ffa4ea70-6ff9-4ea2-a498-5d9d1d64148e" />
+
+
 
 - **17 of 30 products** generate **80 %** of revenue. Products 26 and 25 alone generate **18.3 %**.
 - The average revenue per sale is similar across all products (**$15.9 K to $22.2 K**).
@@ -472,13 +478,8 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ### 6.8 Revenue has been flat, and the seasonal pattern is mild
 
-![Monthly revenue](images/notebook/py_06_monthly_trend_0.png)
+<img width="847" height="322" alt="image" src="https://github.com/user-attachments/assets/411a50b9-10d5-4a40-9641-1abc6d3a08eb" />
 
-![Monthly profit](images/notebook/py_06_monthly_trend_1.png)
-
-![Average revenue by month](images/notebook/py_07_seasonality.png)
-
-![Seasonality corrected for days in the month](images/10_seasonality_index.png)
 
 - Monthly revenue stays between **$21 M and $26 M** and profit between **$8 M and $10 M**, with **no growth trend** over four years.
 - The deepest low is **February 2017** ($21.2 M). The chart draws each month at its last day, so it looks like a March dip. March 2017 was actually a strong rebound (**+23 %**).
@@ -491,7 +492,8 @@ The biggest sales appear again and again in the data. For example, order `SO - 0
 
 ### 6.9 What really drives revenue and margin
 
-![Correlation matrix](images/09_correlation_heatmap.png)
+<img width="1266" height="825" alt="image" src="https://github.com/user-attachments/assets/4ccf161e-7f6a-4216-9036-c6796e73c834" />
+
 
 | Relationship | Strength | Reading |
 |---|---|---|
